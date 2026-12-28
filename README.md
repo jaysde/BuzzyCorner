@@ -37,4 +37,8 @@ The two videos in `src/content/videos/` are examples with a yellow "Example post
 
 ## Hosting
 
-Not set up yet. Any static host works: GitHub Pages, Netlify, Cloudflare Pages or Vercel. When a domain is chosen, set `site` in `astro.config.mjs`.
+The site is hosted on GitHub Pages at https://jaysde.github.io/BuzzyCorner/. Every push to `main` rebuilds and publishes it (see `.github/workflows/deploy.yml`); progress shows in the repo's **Actions** tab.
+
+One-time setup: in the repo, **Settings > Pages > Build and deployment > Source**, choose **GitHub Actions**.
+
+Internal links go through `u()` in `src/data/site.ts`, so they keep working under the `/BuzzyCorner/` path. For a custom domain later, set `site` to the domain in `astro.config.mjs`, remove `base`, and add the domain under Settings > Pages.

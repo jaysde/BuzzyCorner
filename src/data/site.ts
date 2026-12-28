@@ -30,3 +30,6 @@ export const fmtDate = (d: Date) =>
 
 // "1:05" -> 65, used for chapter links that jump the player
 export const toSeconds = (t: string) => t.split(':').reduce((acc, n) => acc * 60 + Number(n), 0);
+
+// Internal link that works when the site lives under a sub-path (e.g. /BuzzyCorner/ on GitHub Pages).
+export const u = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;

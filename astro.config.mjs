@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Set `site` to the real domain once hosting is decided.
+// Hosted on GitHub Pages at https://jaysde.github.io/BuzzyCorner/
+// With a custom domain later: set `site` to it and remove `base`.
 export default defineConfig({
-  site: 'https://buzzycorner.example',
+  site: 'https://jaysde.github.io',
+  base: '/BuzzyCorner',
 });

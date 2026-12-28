@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import Bee from '../../components/Bee.astro';
 import { getVideos } from '../../data/videos';
-import { TOPICS, CHANNEL } from '../../data/site';
+import { TOPICS, CHANNEL, u } from '../../data/site';
 
 export async function getStaticPaths() {
   const videos = await getVideos();
@@ -13,13 +13,13 @@ const { t, list } = Astro.props;
 ---
 <Base title={t.name} description={`BuzzyCorner explainers about ${t.name}.`}>
   <section class="page-head" style={`--c:${t.color}`}><div class="wrap">
-    <p class="crumbs"><a href="/topics/">Topics</a></p>
+    <p class="crumbs"><a href={u("/topics/")}>Topics</a></p>
     <h1 class="topic-title">{t.name}</h1>
     <p class="lead">{list.length} {list.length === 1 ? 'video' : 'videos'}</p>
   </div></section>
   <section class="band"><div class="wrap">
     {list.length
       ? <div class="grid">{list.map((v) => <VideoCard video={v} />)}</div>
-      : <div class="empty"><Bee size={90} /><p>Nothing on {t.name} yet. See <a href="/videos/">all videos</a> or the channel on <a href={CHANNEL.videos} rel="noopener">YouTube</a>.</p></div>}
+      : <div class="empty"><Bee size={90} /><p>Nothing on {t.name} yet. See <a href={u("/videos/")}>all videos</a> or the channel on <a href={CHANNEL.videos} rel="noopener">YouTube</a>.</p></div>}
   </div></section>
 </Base>

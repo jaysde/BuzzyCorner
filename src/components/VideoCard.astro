@@ -1,11 +1,11 @@
 ---
-import { topicBy, FORMATS, fmtDate } from '../data/site';
+import { topicBy, FORMATS, fmtDate, u } from '../data/site';
 import Thumb from './Thumb.astro';
 const { video } = Astro.props;
 const d = video.data;
 const t = topicBy(d.topic);
 ---
-<a class="vcard" href={`/videos/${video.id}/`} data-topic={t.slug} data-format={d.format} data-text={`${d.title} ${d.description}`.toLowerCase()}>
+<a class="vcard" href={u(`/videos/${video.id}/`)} data-topic={t.slug} data-format={d.format} data-text={`${d.title} ${d.description}`.toLowerCase()}>
   <div class="vcard-img">
     <Thumb youtubeId={d.youtubeId} topic={d.topic} title={d.title} />
     <span class="fmt">{FORMATS[d.format].label}</span>

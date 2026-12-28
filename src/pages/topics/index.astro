@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getVideos } from '../../data/videos';
-import { TOPICS } from '../../data/site';
+import { TOPICS, u } from '../../data/site';
 const videos = await getVideos();
 ---
 <Base title="Topics" description="BuzzyCorner explainers grouped by topic.">
@@ -10,7 +10,7 @@ const videos = await getVideos();
     <ul class="topic-grid">
       {TOPICS.map((t) => {
         const n = videos.filter((v) => v.data.topic === t.name).length;
-        return <li><a href={`/topics/${t.slug}/`} style={`--c:${t.color}`}><b>{t.name}</b><span>{n} {n === 1 ? 'video' : 'videos'}</span></a></li>;
+        return <li><a href={u(`/topics/${t.slug}/`)} style={`--c:${t.color}`}><b>{t.name}</b><span>{n} {n === 1 ? 'video' : 'videos'}</span></a></li>;
       })}
     </ul>
   </div></section>
