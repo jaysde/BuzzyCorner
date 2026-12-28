@@ -6,7 +6,7 @@ const { youtubeId, title, topic } = Astro.props;
 <div class="player" data-id={youtubeId}>
   {youtubeId ? (
     <button class="player-btn" type="button" aria-label={`Play: ${title}`}>
-      <img src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`} onerror="this.src=this.src.replace('maxresdefault','hqdefault')" alt="" />
+      <img src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`} onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')" alt="" />
       <span class="play"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
     </button>
   ) : (

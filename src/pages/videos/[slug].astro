@@ -16,6 +16,7 @@ const d = video.data;
 const t = topicBy(d.topic);
 const { Content } = await render(video);
 const words = (video.body ?? '').split(/\s+/).filter(Boolean).length;
+const hasText = words > 0;
 const mins = Math.max(1, Math.round(words / 230));
 const related = videos.filter((v) => v.id !== video.id && v.data.topic === d.topic).slice(0, 3);
 const more = related.length ? related : videos.filter((v) => v.id !== video.id).slice(0, 3);
@@ -24,15 +25,15 @@ const img = d.youtubeId ? `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg` 
 <Base title={d.title} description={d.description} image={img}>
   <article class="post">
     <div class="post-top"><div class="wrap">
-      {d.sample && <p class="sample-note">Example post: replace this with a real video. See the README for how.</p>}
       <p class="crumbs"><a href={u("/videos/")}>Videos</a> / <a href={u(`/topics/${t.slug}/`)}>{d.topic}</a></p>
       <h1>{d.title}</h1>
       <p class="meta">
         <span class="topic"><i style={`background:${t.color}`}></i>{d.topic}</span>
         <span>{FORMATS[d.format].label}</span>
         {d.series && <span>{d.series}</span>}
-        <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time>
-        <span>{mins} min read</span>
+        {d.dateExact && <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time>}
+        {d.length && <span>{d.length} video</span>}
+        {hasText && <span>{mins} min read</span>}
       </p>
       <Player youtubeId={d.youtubeId} title={d.title} topic={d.topic} />
       {d.youtubeId && <p class="yt-link"><a href={`https://www.youtube.com/watch?v=${d.youtubeId}`} rel="noopener">Watch on YouTube</a> · <a href={CHANNEL.subscribe} rel="noopener">Subscribe</a></p>}
@@ -52,8 +53,9 @@ const img = d.youtubeId ? `https://i.ytimg.com/vi/${d.youtubeId}/hqdefault.jpg` 
         )}
       </aside>
       <div class="prose">
-        <p class="dek">{d.description}</p>
+        {d.description && <p class="dek">{d.description}</p>}
         <Content />
+        {!d.description && !hasText && <p class="soon">The written version of this video is coming soon. Until then, watch it above or on <a href={`https://www.youtube.com/watch?v=${d.youtubeId}`} rel="noopener">YouTube</a>.</p>}
         {d.sources.length > 0 && (
           <section class="sources">
             <h2>Sources</h2>

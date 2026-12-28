@@ -9,11 +9,12 @@ const t = topicBy(d.topic);
   <div class="vcard-img">
     <Thumb youtubeId={d.youtubeId} topic={d.topic} title={d.title} />
     <span class="fmt">{FORMATS[d.format].label}</span>
+    {d.length && <span class="len">{d.length}</span>}
   </div>
   <div class="vcard-body">
     <span class="topic"><i style={`background:${t.color}`}></i>{d.topic}</span>
     <h3>{d.title}</h3>
-    <p>{d.description}</p>
-    <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time>
+    {d.description && <p>{d.description}</p>}
+    <span class="when">{d.dateExact && <time datetime={d.publishDate.toISOString()}>{fmtDate(d.publishDate)}</time>}{d.dateExact && d.length && ' · '}{d.length}</span>
   </div>
 </a>

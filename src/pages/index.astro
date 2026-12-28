@@ -28,9 +28,9 @@ const counts = Object.fromEntries(TOPICS.map((t) => [t.name, videos.filter((v) =
             {feat.data.youtubeId && <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>}
           </div>
           <div class="feat-body">
-            <span class="kicker">Latest · {FORMATS[feat.data.format].label} · {fmtDate(feat.data.publishDate)}</span>
+            <span class="kicker">Latest · {FORMATS[feat.data.format].label}{feat.data.dateExact && ` · ${fmtDate(feat.data.publishDate)}`}</span>
             <h2>{feat.data.title}</h2>
-            <p>{feat.data.description}</p>
+            {feat.data.description && <p>{feat.data.description}</p>}
           </div>
         </a>
       )}

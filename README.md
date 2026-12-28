@@ -23,7 +23,7 @@ Then open http://localhost:4321. `npm run build` makes the finished site in `doc
 
 The YouTube id is the part after `watch?v=` in the video link. Leave it empty and the page shows a "coming soon" picture. Set `draft: true` to hide a video from the live site.
 
-The two videos in `src/content/videos/` are examples with a yellow "Example post" note. Delete them once real videos are in.
+Videos without a known upload date have `dateExact: false`. Their date is only used for ordering and isn't shown. Put in the real date and remove that line when you can. A video with no description or article shows a "written version coming soon" note.
 
 ## Where things are
 
