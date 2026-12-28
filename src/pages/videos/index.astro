@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import VideoCard from '../../components/VideoCard.astro';
+import { getVideos } from '../../data/videos';
+import { TOPICS, FORMATS } from '../../data/site';
+const videos = await getVideos();
+---
+<Base title="All videos" description="Every BuzzyCorner explainer, with the video and the full written story.">
+  <section class="page-head"><div class="wrap">
+    <h1>All videos</h1>
+    <p class="lead">{videos.length} {videos.length === 1 ? 'video' : 'videos'}, each with a written version you can read.</p>
+    <form class="filters" role="search" onsubmit="return false">
+      <label class="sr" for="q">Search videos</label>
+      <input id="q" type="search" placeholder="Search videos" autocomplete="off" />
+      <label class="sr" for="ft">Topic</label>
+      <select id="ft"><option value="">All topics</option>{TOPICS.map((t) => <option value={t.slug}>{t.name}</option>)}</select>
+      <label class="sr" for="ff">Format</label>
+      <select id="ff"><option value="">All formats</option>{Object.entries(FORMATS).map(([k, f]) => <option value={k}>{f.label}</option>)}</select>
+    </form>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="grid" id="list">{videos.map((v) => <VideoCard video={v} />)}</div>
+    <p class="none" id="none" hidden>No videos match. Try a different search or topic.</p>
+  </div></section>
+</Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement;
+  const ft = document.getElementById('ft') as HTMLSelectElement;
+  const ff = document.getElementById('ff') as HTMLSelectElement;
+  const cards = [...document.querySelectorAll<HTMLElement>('#list .vcard')];
+  const none = document.getElementById('none')!;
+  const params = new URLSearchParams(location.search);
+  ft.value = params.get('topic') ?? '';
+  ff.value = params.get('format') ?? '';
+  const apply = () => {
+    const s = q.value.trim().toLowerCase();
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!s || c.dataset.text!.includes(s)) && (!ft.value || c.dataset.topic === ft.value) && (!ff.value || c.dataset.format === ff.value);
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    none.hidden = shown > 0;
+  };
+  [q, ft, ff].forEach((el) => el.addEventListener('input', apply));
+  apply();
+</script>

@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { CHANNEL } from '../data/site';
+const { title, description = CHANNEL.tagline, image } = Astro.props;
+const fullTitle = title ? `${title} | BuzzyCorner` : 'BuzzyCorner: business, tech and news, animated';
+const path = Astro.url.pathname;
+const nav = [['/', 'Home'], ['/videos/', 'Videos'], ['/topics/', 'Topics'], ['/about/', 'About']];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  {image && <meta property="og:image" content={image} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="logo" href="/" aria-label="BuzzyCorner home"><span>Buzzy</span>Corner</a>
+    <nav class="links" aria-label="Main">
+      {nav.map(([href, label]) => (
+        <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
+      ))}
+    </nav>
+    <a class="btn btn-sub" href={CHANNEL.subscribe} rel="noopener">Subscribe</a>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="foot">
+    <div class="foot-in">
+      <a class="logo" href="/"><span>Buzzy</span>Corner</a>
+      <nav aria-label="Footer">
+        {nav.map(([href, label]) => <a href={href}>{label}</a>)}
+        <a href={CHANNEL.url} rel="noopener">YouTube</a>
+      </nav>
+      <p class="small">&copy; {new Date().getFullYear()} BuzzyCorner</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoCard from '../components/VideoCard.astro';
+import Thumb from '../components/Thumb.astro';
+import Bee from '../components/Bee.astro';
+import { getVideos } from '../data/videos';
+import { CHANNEL, TOPICS, FORMATS, topicBy, fmtDate } from '../data/site';
+
+const videos = await getVideos();
+const [feat, ...rest] = videos;
+const counts = Object.fromEntries(TOPICS.map((t) => [t.name, videos.filter((v) => v.data.topic === t.name).length]));
+---
+<Base>
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-text">
+        <h1>Watch the story. Read the details.</h1>
+        <p class="lead">BuzzyCorner explains business, tech and the news in 2D animation. Every video here comes with a full written version: the chapters, the key facts and the sources behind them.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="/videos/">Browse videos</a>
+          <a class="btn btn-ghost" href={CHANNEL.subscribe} rel="noopener">Subscribe on YouTube</a>
+        </div>
+      </div>
+      {feat && (
+        <a class="feat" href={`/videos/${feat.id}/`}>
+          <div class="feat-img">
+            <Thumb youtubeId={feat.data.youtubeId} topic={feat.data.topic} title={feat.data.title} />
+            {feat.data.youtubeId && <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>}
+          </div>
+          <div class="feat-body">
+            <span class="kicker">Latest · {FORMATS[feat.data.format].label} · {fmtDate(feat.data.publishDate)}</span>
+            <h2>{feat.data.title}</h2>
+            <p>{feat.data.description}</p>
+          </div>
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="row-head"><h2>Recent videos</h2><a class="more" href="/videos/">All videos</a></div>
+      {rest.length
+        ? <div class="grid">{rest.slice(0, 6).map((v) => <VideoCard video={v} />)}</div>
+        : <div class="empty"><Bee size={90} /><p>More videos are on the way. Meanwhile, the full catalogue is on <a href={CHANNEL.videos} rel="noopener">YouTube</a>.</p></div>}
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <h2>Explore by topic</h2>
+      <ul class="topic-grid">
+        {TOPICS.map((t) => (
+          <li><a href={`/topics/${t.slug}/`} style={`--c:${t.color}`}><b>{t.name}</b><span>{counts[t.name]} {counts[t.name] === 1 ? 'video' : 'videos'}</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap formats">
+      {Object.entries(FORMATS).map(([key, f]) => (
+        <a class={`fcard f-${key}`} href={`/videos/?format=${key}`}><span class="tag">{f.label}</span><p>{f.blurb}</p></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="sub-band">
+    <Bee size={110} class="bob" />
+    <h2>New stories every week on YouTube.</h2>
+    <a class="btn btn-dark" href={CHANNEL.subscribe} rel="noopener">Subscribe</a>
+  </section>
+</Base>

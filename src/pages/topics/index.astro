@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getVideos } from '../../data/videos';
+import { TOPICS } from '../../data/site';
+const videos = await getVideos();
+---
+<Base title="Topics" description="BuzzyCorner explainers grouped by topic.">
+  <section class="page-head"><div class="wrap"><h1>Topics</h1><p class="lead">Pick a subject and see every explainer on it.</p></div></section>
+  <section class="band"><div class="wrap">
+    <ul class="topic-grid">
+      {TOPICS.map((t) => {
+        const n = videos.filter((v) => v.data.topic === t.name).length;
+        return <li><a href={`/topics/${t.slug}/`} style={`--c:${t.color}`}><b>{t.name}</b><span>{n} {n === 1 ? 'video' : 'videos'}</span></a></li>;
+      })}
+    </ul>
+  </div></section>
+</Base>

@@ -1,0 +1,34 @@
+---
+// Lightweight YouTube player: shows the thumbnail and only loads YouTube on click.
+import Thumb from './Thumb.astro';
+const { youtubeId, title, topic } = Astro.props;
+---
+<div class="player" data-id={youtubeId}>
+  {youtubeId ? (
+    <button class="player-btn" type="button" aria-label={`Play: ${title}`}>
+      <img src={`https://i.ytimg.com/vi/${youtubeId}/maxresdefault.jpg`} onerror="this.src=this.src.replace('maxresdefault','hqdefault')" alt="" />
+      <span class="play"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    </button>
+  ) : (
+    <div class="player-soon"><Thumb youtubeId="" topic={topic} title="Video coming soon" /></div>
+  )}
+</div>
+<script>
+  const load = (box: HTMLElement, start = 0) => {
+    const id = box.dataset.id;
+    if (!id) return;
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&start=${start}" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  };
+  document.querySelectorAll<HTMLElement>('.player').forEach((box) => {
+    box.querySelector('.player-btn')?.addEventListener('click', () => load(box));
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-seek]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const box = document.querySelector<HTMLElement>('.player');
+      if (!box?.dataset.id) return;
+      e.preventDefault();
+      load(box, Number(a.dataset.seek));
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Bee from '../components/Bee.astro';
+import { CHANNEL } from '../data/site';
+const steps = [
+  ['Research', 'Every video starts with a fact sheet built from recent, checked sources.'],
+  ['Script', 'The facts become a story with a hook, chapters and a clear payoff.'],
+  ['Animate', 'Hand-built 2D scenes with real maps, real logos, characters and the bee.'],
+  ['Publish', 'The video goes on YouTube, and the written version goes here.'],
+];
+---
+<Base title="About" description="What BuzzyCorner is and how the videos are made.">
+  <section class="page-head"><div class="wrap about-head">
+    <Bee size={150} class="bob" />
+    <div>
+      <h1>About BuzzyCorner</h1>
+      <p class="lead">Headlines tell you what happened. BuzzyCorner tells you why. The channel makes 2D animated explainers about business, tech and the news: the companies, the people and the money behind the story, told like a smart friend would tell it.</p>
+      <a class="btn btn-main" href={CHANNEL.subscribe} rel="noopener">Subscribe on YouTube</a>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>How a video gets made</h2>
+    <ol class="steps">{steps.map(([t, d]) => <li><b>{t}</b><p>{d}</p></li>)}</ol>
+  </div></section>
+  <section class="band alt"><div class="wrap prose-narrow">
+    <h2>Why a website?</h2>
+    <p>Some people like to watch, some like to read, and some want to check a number after the video ends. Every video on this site has its written version next to it, with chapters you can jump to and the sources behind the facts.</p>
+  </div></section>
+</Base>

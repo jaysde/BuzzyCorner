@@ -1,0 +1,10 @@
+---
+// YouTube thumbnail, or a branded placeholder when the video has no id yet.
+import { topicBy } from '../data/site';
+import Bee from './Bee.astro';
+const { youtubeId, topic, title } = Astro.props;
+const t = topicBy(topic);
+---
+{youtubeId
+  ? <img class="thumb" src={`https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`} alt="" loading="lazy" />
+  : <div class="thumb thumb-ph" style={`--c:${t.color}`}><Bee size={72} /><span>{title}</span></div>}
