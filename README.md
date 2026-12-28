@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321. `npm run build` makes the finished site in `dist/`.
+Then open http://localhost:4321. `npm run build` makes the finished site in `docs/`.
 
 ## Add a video
 
@@ -37,8 +37,15 @@ The two videos in `src/content/videos/` are examples with a yellow "Example post
 
 ## Hosting
 
-The site is hosted on GitHub Pages at https://jaysde.github.io/BuzzyCorner/. Every push to `main` rebuilds and publishes it (see `.github/workflows/deploy.yml`); progress shows in the repo's **Actions** tab.
+The site is hosted on GitHub Pages at https://jaysde.github.io/BuzzyCorner/, served straight from the `docs/` folder on `main`. There is no build on GitHub, so **after any change, rebuild and commit `docs/`**:
 
-One-time setup: in the repo, **Settings > Pages > Build and deployment > Source**, choose **GitHub Actions**.
+```bash
+npm run build
+git add -A && git commit -m "Update site" && git push
+```
 
-Internal links go through `u()` in `src/data/site.ts`, so they keep working under the `/BuzzyCorner/` path. For a custom domain later, set `site` to the domain in `astro.config.mjs`, remove `base`, and add the domain under Settings > Pages.
+GitHub Pages setting (one time): **Settings > Pages > Build and deployment > Source: Deploy from a branch**, branch **main**, folder **/docs**.
+
+`public/.nojekyll` stops GitHub from running Jekyll, which would hide the `_astro/` folder that holds the styles and scripts.
+
+Internal links go through `u()` in `src/data/site.ts`, so they keep working under the `/BuzzyCorner/` path. For a custom domain later, set `site` to the domain in `astro.config.mjs`, remove `base`, rebuild, and add the domain under Settings > Pages.

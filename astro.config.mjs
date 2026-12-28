@@ -5,4 +5,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://jaysde.github.io',
   base: '/BuzzyCorner',
+  // GitHub Pages serves the built site straight from the docs/ folder on main.
+  outDir: './docs',
 });
